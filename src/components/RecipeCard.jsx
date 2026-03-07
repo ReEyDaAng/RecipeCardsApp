@@ -1,24 +1,37 @@
 import "../styles/RecipeCard.css";
+import { Link } from "react-router-dom";
 
 function RecipeCard({ recipe }) {
   return (
     <>
       <article className="recipe-card">
-        <h3>{recipe.title}</h3>
-        <p><strong>Cooking time:</strong> {recipe.cookingTime}</p>
-        <p><strong>Difficulty:</strong> {recipe.difficulty}</p>
-        <p><strong>Category:</strong> {recipe.category}</p>
+        <div className="recipe-card-content">
+          <h3>{recipe.title}</h3>
+          <p className="recipe-description">{recipe.description}</p>
 
-        <div className="ingredients">
-          <strong>Ingredients:</strong>
-          <ul>
-            {recipe.ingredients.map((ingredient, index) => (
-              <li key={index}>{ingredient}</li>
-            ))}
-          </ul>
+          <p>
+            <strong>Cooking time:</strong> {recipe.cookingTime}
+          </p>
+          <p>
+            <strong>Difficulty:</strong> {recipe.difficulty}
+          </p>
+          <p>
+            <strong>Category:</strong> {recipe.category}
+          </p>
+
+          <div className="ingredients">
+            <strong>Ingredients:</strong>
+            <ul>
+              {recipe.ingredients.map((ingredient, index) => (
+                <li key={index}>{ingredient}</li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <button className="recipe-button">View Recipe</button>
+        <Link to={`/recipes/${recipe.id}`} className="recipe-button">
+          View Recipe
+        </Link>
       </article>
     </>
   );

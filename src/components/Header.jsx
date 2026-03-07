@@ -1,15 +1,20 @@
+import { Link } from "react-router-dom";
 import "../styles/Header.css";
 
 function Header() {
+
   return (
     <>
       <header className="header">
-        <div className="container">
-          <h1 className="logo">Recipe Cards</h1>
+        <div className="container header-container">
+          <Link to="/" className="logo">
+            Recipe Cards
+          </Link>
+
           <nav className="nav">
-            <a href="#recipes">Recipes</a>
-            <a href="#categories">Categories</a>
-            <a href="#about">About</a>
+            <Link to="/">Home</Link>
+            <Link to="/recipes">Recipes</Link>
+            <Link to="/about">About</Link>
           </nav>
         </div>
       </header>
