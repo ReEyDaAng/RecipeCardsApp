@@ -1,0 +1,39 @@
+.favorite-button {
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--border-color);
+  background-color: white;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.favorite-button:hover {
+  transform: scale(1.05);
+}
+
+.heart-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.heart-icon path {
+  fill: transparent;
+  stroke: #d45b5b;
+  stroke-width: 1.8;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.favorite-button.active {
+  background-color: #fff1f1;
+  border-color: #ef8f8f;
+}
+
+.favorite-button.active .heart-icon path {
+  fill: #e53935;
+  stroke: #e53935;
+}

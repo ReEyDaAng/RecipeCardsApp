@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
 import "../styles/Header.css";
 
-function Header() {
-
+function Header({ favoriteCount }) {
   return (
     <>
       <header className="header">
@@ -14,6 +13,10 @@ function Header() {
           <nav className="nav">
             <Link to="/">Home</Link>
             <Link to="/recipes">Recipes</Link>
+            <Link to="/favorites" className="favorites-link">
+              Favorites
+              <span className="favorites-count">{favoriteCount}</span>
+            </Link>
             <Link to="/about">About</Link>
           </nav>
         </div>

@@ -1,7 +1,7 @@
 import RecipeList from "../components/RecipeList";
 import SectionTitle from "../components/SectionTitle";
 
-function Home({ recipes }) {
+function Home({ recipes, onToggleFavorite }) {
   const popularRecipes = recipes.slice(0, 3);
 
   return (
@@ -17,7 +17,10 @@ function Home({ recipes }) {
           subtitle="Three selected recipes from the collection"
         />
 
-        <RecipeList recipes={popularRecipes} />
+        <RecipeList
+          recipes={popularRecipes}
+          onToggleFavorite={onToggleFavorite}
+        />
       </div>
     </>
   );

@@ -1,12 +1,21 @@
-import "../styles/RecipeCard.css";
 import { Link } from "react-router-dom";
+import FavoriteButton from "./FavoriteButton";
+import "../styles/RecipeCard.css";
 
-function RecipeCard({ recipe }) {
+function RecipeCard({ recipe, onToggleFavorite }) {
   return (
     <>
-      <article className="recipe-card">
-        <div className="recipe-card-content">
+      <article className={`recipe-card ${recipe.isFavorite ? "favorite-card" : ""}`}>
+        <div className="recipe-card-top">
           <h3>{recipe.title}</h3>
+
+          <FavoriteButton
+            isFavorite={recipe.isFavorite}
+            onClick={() => onToggleFavorite(recipe.id)}
+          />
+        </div>
+
+        <div className="recipe-card-content">
           <p className="recipe-description">{recipe.description}</p>
 
           <p>
@@ -29,9 +38,11 @@ function RecipeCard({ recipe }) {
           </div>
         </div>
 
-        <Link to={`/recipes/${recipe.id}`} className="recipe-button">
-          View Recipe
-        </Link>
+        <div className="recipe-card-actions">
+          <Link to={`/recipes/${recipe.id}`} className="recipe-button">
+            View Recipe
+          </Link>
+        </div>
       </article>
     </>
   );

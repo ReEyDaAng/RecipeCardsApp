@@ -1,18 +1,17 @@
 import RecipeCard from "./RecipeCard";
 import "../styles/RecipeList.css";
 
-function RecipeList({ recipes }) {
+function RecipeList({ recipes, onToggleFavorite }) {
   return (
     <>
-      <section className="recipe-list-section" id="recipes">
-        <div className="container">
-          <h2 className="section-title">Popular Recipes</h2>
-          <div className="recipe-list">
-            {recipes.map((recipe) => (
-              <RecipeCard key={recipe.id} recipe={recipe} />
-            ))}
-          </div>
-        </div>
+      <section className="recipe-list">
+        {recipes.map((recipe) => (
+          <RecipeCard
+            key={recipe.id}
+            recipe={recipe}
+            onToggleFavorite={onToggleFavorite}
+          />
+        ))}
       </section>
     </>
   );

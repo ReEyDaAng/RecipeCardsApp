@@ -1,4 +1,6 @@
-export const recipes = [
+import { useState } from "react";
+
+export const [recipes, setRecipes] = useState([
   {
     id: 1,
     title: "Spaghetti Carbonara",
@@ -31,4 +33,4 @@ export const recipes = [
     difficulty: "Hard",
     category: "Dessert"
   }
-];
+]);

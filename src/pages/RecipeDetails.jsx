@@ -1,7 +1,8 @@
 import { Link, useParams } from "react-router-dom";
+import FavoriteButton from "../components/FavoriteButton";
 import "../styles/RecipeDetails.css";
 
-function RecipeDetails({ recipes }) {
+function RecipeDetails({ recipes, onToggleFavorite }) {
   const { id } = useParams();
 
   const recipe = recipes.find((item) => item.id === Number(id));
@@ -25,7 +26,15 @@ function RecipeDetails({ recipes }) {
       <div className="container">
         <section className="recipe-details">
           <div className="recipe-details-header">
-            <span className="recipe-badge">{recipe.category}</span>
+            <div className="recipe-details-top-row">
+              <span className="recipe-badge">{recipe.category}</span>
+
+              <FavoriteButton
+                isFavorite={recipe.isFavorite}
+                onClick={() => onToggleFavorite(recipe.id)}
+              />
+            </div>
+
             <h2>{recipe.title}</h2>
             <p className="recipe-details-description">{recipe.description}</p>
           </div>
@@ -42,8 +51,8 @@ function RecipeDetails({ recipes }) {
             </div>
 
             <div className="meta-card">
-              <h4>Category</h4>
-              <p>{recipe.category}</p>
+              <h4>Status</h4>
+              <p>{recipe.isFavorite ? "Favorite" : "Not favorite"}</p>
             </div>
           </div>
 
@@ -63,9 +72,15 @@ function RecipeDetails({ recipes }) {
             </div>
           </div>
 
-          <Link to="/recipes" className="back-button">
-            Back to recipes
-          </Link>
+          <div className="recipe-details-actions">
+            <Link to="/recipes" className="back-button">
+              Back to recipes
+            </Link>
+
+            <Link to="/favorites" className="secondary-button">
+              Open favorites
+            </Link>
+          </div>
         </section>
       </div>
     </>

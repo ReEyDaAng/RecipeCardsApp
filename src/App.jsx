@@ -7,24 +7,75 @@ import Home from "./pages/Home";
 import Recipes from "./pages/Recipes";
 import About from "./pages/About";
 import RecipeDetails from "./pages/RecipeDetails";
+import Favorites from "./pages/Favorites";
 
+import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
 function App() {
+  const toggleFavorite = (id) => {
+    setRecipes((prevRecipes) =>
+      prevRecipes.map((recipe) =>
+        recipe.id === id
+          ? { ...recipe, isFavorite: !recipe.isFavorite }
+          : recipe
+      )
+    );
+  };
+
+  const favoriteRecipes = recipes.filter((recipe) => recipe.isFavorite);
+  const favoriteCount = favoriteRecipes.length;
+
   return (
     <>
-      <Header />
+      <Header favoriteCount={favoriteCount} />
+
       <main className="page-content">
         <Routes>
-          <Route path="/" element={<Home recipes={recipes} />} />
-          <Route path="/recipes" element={<Recipes recipes={recipes} />} />
+          <Route
+            path="/"
+            element={
+              <Home
+                recipes={recipes}
+                onToggleFavorite={toggleFavorite}
+              />
+            }
+          />
+
+          <Route
+            path="/recipes"
+            element={
+              <Recipes
+                recipes={recipes}
+                onToggleFavorite={toggleFavorite}
+              />
+            }
+          />
+
+          <Route
+            path="/favorites"
+            element={
+              <Favorites
+                recipes={favoriteRecipes}
+                onToggleFavorite={toggleFavorite}
+              />
+            }
+          />
+
           <Route path="/about" element={<About />} />
+
           <Route
             path="/recipes/:id"
-            element={<RecipeDetails recipes={recipes} />}
+            element={
+              <RecipeDetails
+                recipes={recipes}
+                onToggleFavorite={toggleFavorite}
+              />
+            }
           />
         </Routes>
       </main>
+
       <Footer />
     </>
   );

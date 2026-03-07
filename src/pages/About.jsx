@@ -14,12 +14,14 @@ function About() {
 
           <p>
             The application shows how data can be passed from a parent component
-            to nested child components using props.
+            to nested child components using props and how local state can be
+            updated with the useState hook.
           </p>
 
           <p>
-            It also demonstrates page navigation with React Router and rendering
-            repeating interface elements using the map() method.
+            Users can browse recipes, open details pages, and add or remove
+            recipes from favorites. The interface updates reactively after each
+            action.
           </p>
 
           <div className="about-box">
@@ -27,9 +29,10 @@ function About() {
             <ul>
               <li>Home page with selected recipes</li>
               <li>Separate page with all recipes</li>
+              <li>Favorites page</li>
               <li>Recipe details page</li>
-              <li>About page with project information</li>
               <li>Reusable React components</li>
+              <li>Reactive UI updates with useState</li>
             </ul>
           </div>
 
@@ -40,6 +43,7 @@ function About() {
               <li>React Router DOM</li>
               <li>JSX</li>
               <li>CSS</li>
+              <li>useState</li>
             </ul>
           </div>
         </section>
