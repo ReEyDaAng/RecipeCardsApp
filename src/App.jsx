@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import Header from "./components/Header";
@@ -14,8 +14,42 @@ import AddRecipePage from "./pages/AddRecipePage";
 import { initialRecipes } from "./assets/recipes";
 import "./styles/App.css";
 
+const STORAGE_KEY = "recipe-cards-data";
+
 function App() {
-  const [recipes, setRecipes] = useState(initialRecipes);
+  const [recipes, setRecipes] = useState(() => {
+    const saved = localStorage.getItem("recipe-cards-data");
+
+    if (saved) {
+      return JSON.parse(saved);
+    }
+
+    return initialRecipes;
+  });
+
+  useEffect(() => {
+    try {
+      const savedRecipes = localStorage.getItem(STORAGE_KEY);
+
+      if (savedRecipes) {
+        const parsedRecipes = JSON.parse(savedRecipes);
+
+        if (Array.isArray(parsedRecipes)) {
+          setRecipes(parsedRecipes);
+        }
+      }
+    } catch (error) {
+      console.error("Failed to load recipes from localStorage:", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(recipes));
+    } catch (error) {
+      console.error("Failed to save recipes to localStorage:", error);
+    }
+  }, [recipes]);
 
   const toggleFavorite = (id) => {
     setRecipes((prevRecipes) =>
