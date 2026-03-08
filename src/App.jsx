@@ -1,16 +1,18 @@
+import { useState } from "react";
+import { Routes, Route } from "react-router-dom";
+
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import { initialRecipes } from "./assets/recipes";
-import "./styles/App.css";
 
 import Home from "./pages/Home";
 import Recipes from "./pages/Recipes";
 import About from "./pages/About";
 import RecipeDetails from "./pages/RecipeDetails";
 import Favorites from "./pages/Favorites";
+import AddRecipePage from "./pages/AddRecipePage";
 
-import { useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { initialRecipes } from "./assets/recipes";
+import "./styles/App.css";
 
 function App() {
   const [recipes, setRecipes] = useState(initialRecipes);
@@ -23,6 +25,10 @@ function App() {
           : recipe
       )
     );
+  };
+
+  const addRecipe = (newRecipe) => {
+    setRecipes((prevRecipes) => [...prevRecipes, newRecipe]);
   };
 
   const favoriteRecipes = recipes.filter((recipe) => recipe.isFavorite);
@@ -52,6 +58,11 @@ function App() {
                 onToggleFavorite={toggleFavorite}
               />
             }
+          />
+
+          <Route
+            path="/recipes/new"
+            element={<AddRecipePage onAddRecipe={addRecipe} />}
           />
 
           <Route

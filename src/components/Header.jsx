@@ -13,6 +13,7 @@ function Header({ favoriteCount }) {
           <nav className="nav">
             <Link to="/">Home</Link>
             <Link to="/recipes">Recipes</Link>
+            <Link to="/recipes/new">Add Recipe</Link>
             <Link to="/favorites" className="favorites-link">
               Favorites
               <span className="favorites-count">{favoriteCount}</span>

@@ -4,31 +4,21 @@ import SectionTitle from "../components/SectionTitle";
 import "../styles/RecipesPage.css";
 
 function Recipes({ recipes, onToggleFavorite }) {
-
   const [selectedCategory, setSelectedCategory] = useState("All");
 
-  const categories = [
-    "All",
-    "Breakfast",
-    "Lunch",
-    "Dinner",
-    "Dessert"
-  ];
+  const categories = ["All", "Breakfast", "Lunch", "Dinner", "Dessert", "Custom"];
 
   const filteredRecipes =
     selectedCategory === "All"
       ? recipes
-      : recipes.filter(
-          (recipe) => recipe.category === selectedCategory
-        );
+      : recipes.filter((recipe) => recipe.category === selectedCategory);
 
   return (
     <>
       <div className="container recipes-page">
-
         <SectionTitle
           title="All Recipes"
-          subtitle="Filter recipes by category"
+          subtitle="Complete list of available recipes"
         />
 
         <div className="filter-buttons">
@@ -41,6 +31,7 @@ function Recipes({ recipes, onToggleFavorite }) {
                   : "filter-button"
               }
               onClick={() => setSelectedCategory(category)}
+              type="button"
             >
               {category}
             </button>
@@ -57,7 +48,6 @@ function Recipes({ recipes, onToggleFavorite }) {
             <p>No recipes found in this category.</p>
           </div>
         )}
-
       </div>
     </>
   );
