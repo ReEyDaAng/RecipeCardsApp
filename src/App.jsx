@@ -1,6 +1,6 @@
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import { recipes } from "./assets/recipes";
+import { initialRecipes } from "./assets/recipes";
 import "./styles/App.css";
 
 import Home from "./pages/Home";
@@ -13,6 +13,8 @@ import { useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
 function App() {
+  const [recipes, setRecipes] = useState(initialRecipes);
+
   const toggleFavorite = (id) => {
     setRecipes((prevRecipes) =>
       prevRecipes.map((recipe) =>

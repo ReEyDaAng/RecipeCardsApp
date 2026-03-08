@@ -1,13 +1,12 @@
-import { useState } from "react";
-
-export const [recipes, setRecipes] = useState([
+export const initialRecipes = [
   {
     id: 1,
     title: "Spaghetti Carbonara",
     ingredients: ["Spaghetti", "Eggs", "Parmesan", "Bacon"],
     cookingTime: "25 min",
     difficulty: "Medium",
-    category: "Dinner"
+    category: "Dinner",
+    isFavorite: false
   },
   {
     id: 2,
@@ -15,7 +14,8 @@ export const [recipes, setRecipes] = useState([
     ingredients: ["Flour", "Milk", "Eggs", "Sugar"],
     cookingTime: "20 min",
     difficulty: "Easy",
-    category: "Breakfast"
+    category: "Breakfast",
+    isFavorite: false
   },
   {
     id: 3,
@@ -23,7 +23,8 @@ export const [recipes, setRecipes] = useState([
     ingredients: ["Chicken", "Lettuce", "Croutons", "Parmesan"],
     cookingTime: "15 min",
     difficulty: "Easy",
-    category: "Lunch"
+    category: "Lunch",
+    isFavorite: false
   },
   {
     id: 4,
@@ -31,6 +32,7 @@ export const [recipes, setRecipes] = useState([
     ingredients: ["Flour", "Cocoa", "Eggs", "Butter"],
     cookingTime: "50 min",
     difficulty: "Hard",
-    category: "Dessert"
+    category: "Dessert",
+    isFavorite: false
   }
-]);
+];
