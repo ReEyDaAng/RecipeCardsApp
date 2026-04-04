@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import FavoriteButton from "../components/FavoriteButton";
+import { Button } from "../components/ui";
 import "../styles/RecipeDetails.css";
 
 function RecipeDetails({ recipes, onToggleFavorite }) {
@@ -73,12 +74,12 @@ function RecipeDetails({ recipes, onToggleFavorite }) {
           </div>
 
           <div className="recipe-details-actions">
-            <Link to="/recipes" className="back-button">
-              Back to recipes
+            <Link to="/recipes">
+              <Button variant="primary">Back to recipes</Button>
             </Link>
 
-            <Link to="/favorites" className="secondary-button">
-              Open favorites
+            <Link to="/favorites">
+              <Button variant="secondary">Open favorites</Button>
             </Link>
           </div>
         </section>

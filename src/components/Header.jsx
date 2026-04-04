@@ -24,6 +24,7 @@ function Header({ favoriteCount }) {
               <span className="favorites-count">{favoriteCount}</span>
             </NavLink>
             <NavLink to="/about">About</NavLink>
+            <NavLink to="/ui-kit">UI Kit</NavLink>
             <button className="theme-toggle" onClick={toggleTheme}>
               {theme === "light" ? "Dark" : "Light"}
             </button>

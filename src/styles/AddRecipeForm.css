@@ -1,15 +1,15 @@
 .add-recipe-form-section {
-  background-color: white;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
   padding: 28px;
   margin-bottom: 28px;
 }
 
 .add-recipe-form-section h3 {
   font-size: 28px;
-  color: var(--accent-color);
+  color: var(--color-text-accent);
   margin-bottom: 18px;
 }
 
@@ -24,43 +24,27 @@
 }
 
 .form-group label {
-  font-weight: bold;
-  color: var(--text-color);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
 }
 
-.form-group input,
 .form-group select {
-  padding: 12px 14px;
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  font-size: 16px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
   outline: none;
-  background-color: white;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color var(--transition);
 }
 
-.form-group input:focus,
 .form-group select:focus {
-  border-color: var(--primary-color);
+  border-color: var(--color-primary);
 }
 
 .form-error {
-  color: #d32f2f;
+  color: var(--color-danger);
   font-size: 15px;
   font-weight: bold;
-}
-
-.submit-button {
-  width: fit-content;
-  padding: 12px 18px;
-  border: none;
-  border-radius: 12px;
-  background-color: var(--primary-color);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.submit-button:hover {
-  background-color: var(--accent-color);
 }

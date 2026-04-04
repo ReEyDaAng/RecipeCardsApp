@@ -13,6 +13,7 @@ import Favorites from "./pages/Favorites";
 import AddRecipePage from "./pages/AddRecipePage";
 
 import NotFound from "./pages/NotFound";
+import UiKit from "./pages/UiKit";
 import { initialRecipes } from "./assets/recipes";
 import "./styles/App.css";
 
@@ -112,6 +113,7 @@ function App() {
           />
 
           <Route path="/about" element={<About />} />
+          <Route path="/ui-kit" element={<UiKit />} />
 
           <Route
             path="/recipes/:id"

@@ -1,28 +1,16 @@
+/* Legacy variable aliases — map old names to design tokens */
 :root {
-  --primary-color: #ff7f50;
-  --secondary-color: #fff4ef;
-  --accent-color: #7a3e2b;
-  --text-color: #2d2d2d;
-  --text-muted: #666;
-  --card-bg: #ffffff;
-  --card-bg-alt: #fff8f4;
-  --border-color: #f0c7b6;
-  --shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
-  --radius: 16px;
-  --header-bg: #ff7f50;
-}
-
-[data-theme="dark"] {
-  --primary-color: #ff9a76;
-  --secondary-color: #1a1a2e;
-  --accent-color: #e0a68c;
-  --text-color: #e0e0e0;
-  --text-muted: #a0a0a0;
-  --card-bg: #16213e;
-  --card-bg-alt: #1a2744;
-  --border-color: #2a2a4a;
-  --shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-  --header-bg: #0f3460;
+  --primary-color: var(--color-primary);
+  --secondary-color: var(--color-bg);
+  --accent-color: var(--color-text-accent);
+  --text-color: var(--color-text);
+  --text-muted: var(--color-text-muted);
+  --card-bg: var(--color-surface);
+  --card-bg-alt: var(--color-surface-alt);
+  --border-color: var(--color-border);
+  --shadow: var(--shadow-lg);
+  --radius: var(--radius-xl);
+  --header-bg: var(--color-header-bg);
 }
 
 * {
@@ -36,9 +24,9 @@ html {
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: var(--secondary-color);
-  color: var(--text-color);
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text);
   transition: background-color 0.3s, color 0.3s;
 }
 
@@ -63,12 +51,12 @@ ul {
 }
 
 .empty-state {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
   padding: 40px;
   text-align: center;
   font-size: 20px;
-  color: var(--text-muted);
+  color: var(--color-text-muted);
 }

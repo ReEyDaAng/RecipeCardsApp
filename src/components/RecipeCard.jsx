@@ -1,50 +1,55 @@
 import { Link } from "react-router-dom";
 import FavoriteButton from "./FavoriteButton";
+import { Card, Button, Badge } from "./ui";
 import "../styles/RecipeCard.css";
 
 function RecipeCard({ recipe, onToggleFavorite }) {
   return (
-    <>
-      <article className={`recipe-card ${recipe.isFavorite ? "favorite-card" : ""}`}>
-        <div className="recipe-card-top">
-          <h3>{recipe.title}</h3>
+    <Card hoverable className={recipe.isFavorite ? "favorite-card" : ""}>
+      <div className="recipe-card-top">
+        <h3>{recipe.title}</h3>
 
-          <FavoriteButton
-            isFavorite={recipe.isFavorite}
-            onClick={() => onToggleFavorite(recipe.id)}
-          />
+        <FavoriteButton
+          isFavorite={recipe.isFavorite}
+          onClick={() => onToggleFavorite(recipe.id)}
+        />
+      </div>
+
+      <Card.Body>
+        <p className="recipe-description">{recipe.description}</p>
+
+        <p>
+          <strong>Cooking time:</strong> {recipe.cookingTime}
+        </p>
+        <p>
+          <strong>Difficulty:</strong>{" "}
+          <Badge variant={recipe.difficulty === "Easy" ? "success" : recipe.difficulty === "Hard" ? "danger" : "warning"}>
+            {recipe.difficulty}
+          </Badge>
+        </p>
+        <p>
+          <strong>Category:</strong>{" "}
+          <Badge variant="primary">{recipe.category}</Badge>
+        </p>
+
+        <div className="ingredients">
+          <strong>Ingredients:</strong>
+          <ul>
+            {recipe.ingredients.map((ingredient, index) => (
+              <li key={index}>{ingredient}</li>
+            ))}
+          </ul>
         </div>
+      </Card.Body>
 
-        <div className="recipe-card-content">
-          <p className="recipe-description">{recipe.description}</p>
-
-          <p>
-            <strong>Cooking time:</strong> {recipe.cookingTime}
-          </p>
-          <p>
-            <strong>Difficulty:</strong> {recipe.difficulty}
-          </p>
-          <p>
-            <strong>Category:</strong> {recipe.category}
-          </p>
-
-          <div className="ingredients">
-            <strong>Ingredients:</strong>
-            <ul>
-              {recipe.ingredients.map((ingredient, index) => (
-                <li key={index}>{ingredient}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div className="recipe-card-actions">
-          <Link to={`/recipes/${recipe.id}`} className="recipe-button">
+      <Card.Footer>
+        <Link to={`/recipes/${recipe.id}`}>
+          <Button variant="primary" size="sm">
             View Recipe
-          </Link>
-        </div>
-      </article>
-    </>
+          </Button>
+        </Link>
+      </Card.Footer>
+    </Card>
   );
 }
 

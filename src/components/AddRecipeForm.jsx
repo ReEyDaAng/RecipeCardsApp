@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Button, Input } from "./ui";
 import "../styles/AddRecipeForm.css";
 
 function AddRecipeForm({ onAddRecipe }) {
@@ -43,16 +44,14 @@ function AddRecipeForm({ onAddRecipe }) {
       <h3>Add New Recipe</h3>
 
       <form className="add-recipe-form" onSubmit={handleSubmit}>
-        <div className="form-group">
-          <label htmlFor="recipe-title">Recipe title</label>
-          <input
-            id="recipe-title"
-            type="text"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            placeholder="Enter recipe title"
-          />
-        </div>
+        <Input
+          id="recipe-title"
+          label="Recipe title"
+          type="text"
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+          placeholder="Enter recipe title"
+        />
 
         <div className="form-group">
           <label htmlFor="recipe-difficulty">Difficulty</label>
@@ -69,9 +68,9 @@ function AddRecipeForm({ onAddRecipe }) {
 
         {error && <p className="form-error">{error}</p>}
 
-        <button type="submit" className="submit-button">
+        <Button type="submit" variant="primary">
           Add Recipe
-        </button>
+        </Button>
       </form>
     </section>
   );
