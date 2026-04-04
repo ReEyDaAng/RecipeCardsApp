@@ -1,5 +1,5 @@
 .recipe-details {
-  background-color: white;
+  background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -22,7 +22,7 @@
   display: inline-block;
   padding: 8px 14px;
   border-radius: 999px;
-  background-color: #fff1ea;
+  background-color: var(--card-bg-alt);
   color: var(--primary-color);
   font-weight: bold;
 }
@@ -35,7 +35,7 @@
 
 .recipe-details-description {
   font-size: 18px;
-  color: #555;
+  color: var(--text-muted);
   line-height: 1.7;
 }
 
@@ -47,7 +47,7 @@
 }
 
 .meta-card {
-  background-color: #fff8f4;
+  background-color: var(--card-bg-alt);
   border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 18px;
@@ -71,7 +71,7 @@
 }
 
 .details-box {
-  background-color: #fffdfc;
+  background-color: var(--card-bg-alt);
   border: 1px solid var(--border-color);
   border-radius: 14px;
   padding: 24px;
@@ -87,7 +87,7 @@
 .details-box li {
   font-size: 17px;
   line-height: 1.7;
-  color: #444;
+  color: var(--text-muted);
 }
 
 .details-box li {
@@ -118,13 +118,13 @@
 }
 
 .secondary-button {
-  background-color: #fff2eb;
+  background-color: var(--card-bg-alt);
   color: var(--primary-color);
   border: 1px solid var(--border-color);
 }
 
 .secondary-button:hover {
-  background-color: #ffe6da;
+  background-color: var(--border-color);
 }
 
 .not-found {

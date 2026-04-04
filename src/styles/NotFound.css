@@ -1,5 +1,5 @@
 .not-found-page {
-  background-color: white;
+  background-color: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -22,7 +22,7 @@
 
 .not-found-page p {
   font-size: 18px;
-  color: #666;
+  color: var(--text-muted);
   margin-bottom: 28px;
   line-height: 1.5;
 }

@@ -1,7 +1,10 @@
 import { Link, NavLink } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
 import "../styles/Header.css";
 
 function Header({ favoriteCount }) {
+  const { theme, toggleTheme } = useTheme();
+
   return (
     <>
       <header className="header">
@@ -21,6 +24,9 @@ function Header({ favoriteCount }) {
               <span className="favorites-count">{favoriteCount}</span>
             </NavLink>
             <NavLink to="/about">About</NavLink>
+            <button className="theme-toggle" onClick={toggleTheme}>
+              {theme === "light" ? "Dark" : "Light"}
+            </button>
           </nav>
         </div>
       </header>

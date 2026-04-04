@@ -18,7 +18,7 @@
 
 .api-loading p {
   font-size: 18px;
-  color: #888;
+  color: var(--text-muted);
 }
 
 .api-spinner {

@@ -1,5 +1,6 @@
 .header {
-  background-color: var(--primary-color);
+  background-color: var(--header-bg);
+  transition: background-color 0.3s;
   color: white;
   padding: 24px 0;
   box-shadow: var(--shadow);
@@ -43,6 +44,22 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.theme-toggle {
+  background-color: white;
+  color: var(--primary-color);
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.theme-toggle:hover {
+  opacity: 0.85;
 }
 
 .favorites-count {

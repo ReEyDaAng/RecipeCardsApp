@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 
+import { ThemeProvider } from "./context/ThemeContext";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
@@ -70,7 +71,7 @@ function App() {
   const favoriteCount = favoriteRecipes.length;
 
   return (
-    <>
+    <ThemeProvider>
       <Header favoriteCount={favoriteCount} />
 
       <main className="page-content">
@@ -127,7 +128,7 @@ function App() {
       </main>
 
       <Footer />
-    </>
+    </ThemeProvider>
   );
 }
 
