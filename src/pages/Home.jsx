@@ -1,5 +1,6 @@
 import RecipeList from "../components/RecipeList";
 import SectionTitle from "../components/SectionTitle";
+import ApiList from "../components/ApiList";
 
 function Home({ recipes, onToggleFavorite }) {
   const popularRecipes = recipes.slice(0, 3);
@@ -21,6 +22,8 @@ function Home({ recipes, onToggleFavorite }) {
           recipes={popularRecipes}
           onToggleFavorite={onToggleFavorite}
         />
+
+        <ApiList />
       </div>
     </>
   );
