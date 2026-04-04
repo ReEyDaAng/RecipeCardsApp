@@ -11,6 +11,7 @@ import RecipeDetails from "./pages/RecipeDetails";
 import Favorites from "./pages/Favorites";
 import AddRecipePage from "./pages/AddRecipePage";
 
+import NotFound from "./pages/NotFound";
 import { initialRecipes } from "./assets/recipes";
 import "./styles/App.css";
 
@@ -120,6 +121,8 @@ function App() {
               />
             }
           />
+
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 

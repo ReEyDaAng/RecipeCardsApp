@@ -34,6 +34,11 @@
   opacity: 0.8;
 }
 
+.nav a.active {
+  border-bottom: 2px solid white;
+  padding-bottom: 4px;
+}
+
 .favorites-link {
   display: inline-flex;
   align-items: center;

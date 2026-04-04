@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import "../styles/Header.css";
 
 function Header({ favoriteCount }) {
@@ -11,14 +11,16 @@ function Header({ favoriteCount }) {
           </Link>
 
           <nav className="nav">
-            <Link to="/">Home</Link>
-            <Link to="/recipes">Recipes</Link>
-            <Link to="/recipes/new">Add Recipe</Link>
-            <Link to="/favorites" className="favorites-link">
+            <NavLink to="/" end>Home</NavLink>
+            <NavLink to="/recipes" end>Recipes</NavLink>
+            <NavLink to="/recipes/new">Add Recipe</NavLink>
+            <NavLink to="/favorites" className={({ isActive }) =>
+              `favorites-link${isActive ? " active" : ""}`
+            }>
               Favorites
               <span className="favorites-count">{favoriteCount}</span>
-            </Link>
-            <Link to="/about">About</Link>
+            </NavLink>
+            <NavLink to="/about">About</NavLink>
           </nav>
         </div>
       </header>
